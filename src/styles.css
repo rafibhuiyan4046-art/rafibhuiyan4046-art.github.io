@@ -1,0 +1,254 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@source "../node_modules/streamdown/dist/*.js";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --color-surface: var(--surface);
+  --color-primary-glow: var(--primary-glow);
+  --shadow-soft: 0 1px 2px oklch(0.2 0.04 260 / 4%), 0 12px 32px -16px oklch(0.2 0.04 260 / 18%);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.988 0.004 250);
+  --foreground: oklch(0.21 0.035 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.035 262);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.4 0.13 262);
+  --primary-foreground: oklch(0.99 0.003 250);
+  --secondary: oklch(0.955 0.012 255);
+  --secondary-foreground: oklch(0.3 0.08 262);
+  --muted: oklch(0.965 0.008 255);
+  --muted-foreground: oklch(0.48 0.03 260);
+  --accent: oklch(0.945 0.02 258);
+  --accent-foreground: oklch(0.3 0.08 262);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.915 0.012 257);
+  --input: oklch(0.9 0.014 257);
+  --ring: oklch(0.55 0.12 262);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --surface: oklch(0.972 0.008 255);
+  --primary-glow: oklch(0.6 0.17 285);
+  --glass: oklch(1 0 0 / 55%);
+  --glass-border: oklch(1 0 0 / 75%);
+  --glass-night: oklch(0.24 0.06 266 / 82%);
+  --orb-1: oklch(0.75 0.14 258 / 45%);
+  --orb-2: oklch(0.8 0.12 300 / 40%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.03 264);
+  --foreground: oklch(0.96 0.008 255);
+  --card: oklch(0.22 0.035 264);
+  --card-foreground: oklch(0.96 0.008 255);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.74 0.13 258);
+  --primary-foreground: oklch(0.18 0.04 264);
+  --secondary: oklch(0.27 0.04 262);
+  --secondary-foreground: oklch(0.93 0.02 255);
+  --muted: oklch(0.25 0.035 262);
+  --muted-foreground: oklch(0.74 0.03 258);
+  --accent: oklch(0.3 0.06 262);
+  --accent-foreground: oklch(0.95 0.02 255);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.74 0.13 258);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --surface: oklch(0.2 0.032 264);
+  --primary-glow: oklch(0.78 0.14 300);
+  --glass: oklch(0.32 0.05 264 / 40%);
+  --glass-border: oklch(1 0 0 / 12%);
+  --orb-1: oklch(0.5 0.18 262 / 40%);
+  --orb-2: oklch(0.5 0.18 305 / 30%);
+}
+
+html.dark {
+  --glass-night: oklch(0.32 0.05 264 / 40%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility glass {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Dark glass that keeps its night colour in light mode too. Use with the `dark` class
+   on the same element so the text and controls inside take the dark palette. */
+@utility glass-night {
+  background-color: var(--glass-night);
+  border: 1px solid oklch(1 0 0 / 14%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 1px 2px oklch(0.15 0.04 264 / 20%), 0 18px 40px -18px oklch(0.2 0.1 266 / 55%);
+  color: var(--foreground);
+}
+
+/* Softly coloured card: never plain white in light mode. */
+@utility card-tint {
+  background-image: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--primary) 13%, var(--card)),
+    color-mix(in oklab, var(--primary-glow) 18%, var(--card))
+  );
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+  box-shadow: 0 1px 2px oklch(0.2 0.04 260 / 5%), 0 16px 36px -20px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--primary), var(--primary-glow));
+  background-clip: text;
+  color: transparent;
+}
+
+/* A page glides in softly when it opens, so switching pages never feels like a jolt. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility page-enter {
+  animation: page-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.wiping::view-transition-old(root), .wiping::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.wiping::view-transition-new(root) { animation: theme-wipe .7s cubic-bezier(.7,0,.2,1); }
+@keyframes theme-wipe { from { clip-path: circle(0 at var(--wipe-x) var(--wipe-y)); } to { clip-path: circle(var(--wipe-r) at var(--wipe-x) var(--wipe-y)); } }
+.name-shine { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; background: linear-gradient(100deg,#fff 20%,#8fb4ff 40%,#d7a8ff 55%,#fff 75%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+@keyframes shine { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) { .name-shine { animation: none; } }
+
+/* বাটনের উপর cursor আনলে বাম থেকে ডানে রং ভরে যায়। রং বদলাতে নিচের # দেওয়া রংগুলো বদলাও। */
+.btn-fill { background-image: linear-gradient(100deg, #db2777, #9333ea 50%, #4f46e5); background-repeat: no-repeat; background-size: 0% 100%; transition: background-size .4s ease, color .3s, border-color .3s, transform .2s; }
+.btn-fill:not(:disabled):hover, .btn-fill:focus-visible { background-size: 100% 100%; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .btn-fill { transition: none; } .btn-fill:hover { transform: none; } }
+
+/* Skill আর social link-এর রঙিন বোতাম। প্রথম linear-gradient cursor আনলে ভরে, দ্বিতীয়টা স্বাভাবিক হালকা রং। */
+.chip-fill { border: 1px solid rgb(147 51 234 / .3); background: linear-gradient(100deg, #db2777, #9333ea 50%, #4f46e5) no-repeat left / 0% 100%, linear-gradient(100deg, #fce7f3, #ede9fe); color: #4c1d95; transition: background-size .45s ease, color .3s, transform .2s; }
+.dark .chip-fill { background: linear-gradient(100deg, #db2777, #9333ea 50%, #4f46e5) no-repeat left / 0% 100%, linear-gradient(100deg, #3b1232, #241a4d); color: #f5e9ff; }
+.chip-fill:hover, .chip-fill:focus-visible, .dark .chip-fill:hover { background-size: 100% 100%, auto; color: #fff; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .chip-fill { transition: none; } }
