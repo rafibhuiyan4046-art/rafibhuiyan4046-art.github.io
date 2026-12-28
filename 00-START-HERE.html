@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Rafi Portfolio – এখান থেকে শুরু করো</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1b2440;background:#f6f8ff}
+h1{color:#1f3c88}h2{margin-top:32px;color:#1f3c88}
+code{background:#e4eaff;padding:2px 6px;border-radius:6px}
+pre{background:#101936;color:#e8edff;padding:16px;border-radius:12px;overflow:auto}
+.box{background:#fff;border:1px solid #cfd9ff;border-radius:14px;padding:16px 20px;margin:16px 0}
+</style>
+</head>
+<body>
+<h1>Rafi Portfolio – এখান থেকে শুরু করো</h1>
+<p>এই file-টা একটা guide; browser-এ খুললে পড়া যায়। Website-টা একটা HTML file দিয়ে বানানো না, অনেকগুলো ছোট file দিয়ে বানানো। তোমার তথ্য বদলানোর জন্য নিচের file-গুলোই যথেষ্ট।</p>
+
+<h2>১. Semester, skill বা project বদলাতে</h2>
+<div class="box">
+<p>File: <code>src/lib/profile.ts</code></p>
+<p>এই একটা file বদলালে website-এর page আর chat assistant দুইটাই নতুন তথ্য দেখাবে।</p>
+</div>
+<p><b>Semester বদলানো:</b> <code>semester: "4th"</code> লাইনে <code>4th</code>-এর জায়গায় <code>5th</code> লেখো।</p>
+<p><b>নতুন skill যোগ করা:</b> <code>skillGroups</code>-এর ভিতরে যে group-এ চাও সেখানে নাম যোগ করো, যেমন:</p>
+<pre>{ title: "Programming", items: ["JavaScript", "Python", "Java", "PHP"] },</pre>
+<p><b>Project যোগ করা:</b> <code>projects</code>-এর ভিতরে এভাবে লেখো:</p>
+<pre>export const projects: Project[] = [
+  { title: "My first website", description: "A small site for a local shop.", link: "https://example.com" },
+];</pre>
+<p>Project যোগ করলে chat assistant সেটা visitor-কে বলবে। Project যোগ করার নতুন নিয়ম instruction.txt-এ আছে।</p>
+
+<h2>২. Number, email, Facebook ইত্যাদি বদলাতে</h2>
+<div class="box"><p>File: <code>src/lib/social.ts</code> (phone number-এর লেখা <code>src/lib/profile.ts</code>-এ)</p></div>
+
+<h2>৩. Page-এর লেখা বদলাতে</h2>
+<ul>
+<li>Home: <code>src/routes/index.tsx</code></li>
+<li>About: <code>src/routes/about.tsx</code></li>
+<li>Services: <code>src/routes/services.tsx</code></li>
+<li>Contact: <code>src/routes/contact.tsx</code></li>
+<li>উপরের menu bar: <code>src/components/site-header.tsx</code>, নিচের অংশ: <code>src/components/site-footer.tsx</code></li>
+<li>Chat box: <code>src/components/chat-assistant.tsx</code>, assistant-এর নিয়ম: <code>src/lib/assistant.server.ts</code></li>
+<li>রং আর design: <code>src/styles.css</code></li>
+<li>ছবি: <code>images</code> folder</li>
+</ul>
+
+<h2>৪. জেনে রাখো</h2>
+<p>Contact form আর chat assistant চালাতে Lovable-এর backend লাগে, তাই এই folder শুধু computer-এ খুললে ওই দুইটা কাজ করবে না। সবচেয়ে সহজ হলো Lovable-এর chat-এ বলা কী বদলাতে হবে। গোপন key-র file এই zip-এ নেই।</p>
+</body>
+</html>

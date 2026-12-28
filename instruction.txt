@@ -1,0 +1,198 @@
+রাফির পোর্টফোলিও — নিজে নিজে চালানোর সম্পূর্ণ গাইড
+====================================================
+(GitHub-এ live করার নিয়ম আলাদা file-এ: github.txt)
+
+সূচি
+ ১. শুরু করার আগে
+ ২. নিজের computer-এ website চালানো
+ ৩. কোন folder-এ কী
+ ৪. নিজের তথ্য বদলানো
+ ৫. যোগ করা ও বাদ দেওয়া (skill, project, social, box)
+ ৬. ছবি বদলানো
+ ৭. page-এর লেখা ও menu
+ ৮. নতুন page যোগ করা বা page বাদ দেওয়া
+ ৯. রং ও animation
+ ১০. chatbot, voice, contact form
+ ১১. ভুল হলে
+
+
+১. শুরু করার আগে
+------------------
+- VS Code install করো (code.visualstudio.com)।
+- VS Code > File > Open Folder > rafi-portfolio-3-source-code
+- বদলানোর আগে পুরো folder-এর একটা copy রাখো।
+- শুধু " " এর ভিতরের লেখা বদলাও। " , { } [ ] ( ) চিহ্ন মুছলে website ভাঙবে।
+- বদলে Ctrl + S চাপো।
+- যে লাইনের শুরুতে // আছে, সেটা শুধু মন্তব্য। website-এ কাজ করে না।
+
+
+২. নিজের computer-এ চালানো
+----------------------------
+VS Code-এ উপরে Terminal > New Terminal, তারপর এক লাইন করে:
+    $env:Path += ";$env:USERPROFILE\.bun\bin"
+    bun install
+    bun run dev
+যে http://localhost:... link আসবে সেটা browser-এ খোলো।
+বন্ধ করতে Ctrl + C। বদল না দেখালে Ctrl + F5।
+
+
+৩. কোন folder-এ কী
+--------------------
+public\              ছবি ও icon
+src\lib\             তোমার তথ্য (সবচেয়ে বেশি এখানেই আসবে)
+src\routes\          প্রতিটা page
+src\components\      menu, footer, chatbot
+src\assets\          বড় ছবি ও ছোট ছবির ঠিকানা
+src\styles.css       রং ও animation
+.github\             GitHub-এ live করার নিয়ম। হাত দিও না।
+node_modules\, dist\ নিজে থেকে তৈরি হয়। হাত দিও না।
+
+
+৪. নিজের তথ্য বদলানো (এক জায়গায় বদলালে সবখানে)
+--------------------------------------------------
+file: src > lib > profile.ts
+    name          পুরো নাম
+    firstName     ছোট নাম (English)
+    firstNameBn   ছোট নাম (বাংলা)
+    field         বিভাগ
+    institute     প্রতিষ্ঠান
+    semester      যেমন "4th" → "5th"
+
+file: src > lib > social.ts
+    phone         ফোন ও WhatsApp নম্বর। +880 সহ লেখো।
+    contactEmail  email
+
+
+৫. যোগ করা ও বাদ দেওয়া
+-------------------------
+(ক) Skill — src > lib > profile.ts > skillGroups
+  যোগ:  items: ["HTML", "CSS"]  →  items: ["HTML", "CSS", "PHP"]
+  বাদ:  "PHP" আর তার পাশের কমা মুছে দাও।
+  নতুন দল: ]; এর ঠিক আগের লাইনে লেখো
+      { title: "Video editing", items: ["CapCut", "Premiere Pro"] },
+  দল বাদ: { title: ... থেকে }, পর্যন্ত পুরোটা মুছো।
+
+(খ) Project — src > lib > projects.ts > myProjects
+  যোগ: [ আর ]; এর মাঝে
+      { category: "web", title: "My Shop", description: "A shop website.", link: "https://..." },
+  category হতে পারে: web, python, java, ai, design, office, shell, security
+  link না থাকলে , link: "..." অংশটা বাদ দাও।
+  বাদ: ওই project-এর পুরো লাইন মুছো।
+  যে category-তে আসল project দেবে, সেখানকার sample নিজে থেকে লুকাবে।
+  sample একেবারে সরাতে: categories-এ ওই লাইনের samples: [ ... ] কে samples: [] করো।
+
+(গ) Social link — src > lib > social.ts > allSocials
+  দেখাতে: href: "" এর ভিতরে link বসাও।
+  লুকাতে: href: "" করে দাও।
+  নতুন: { label: "Telegram", href: "https://t.me/তোমার-id" },
+  footer, Contact page ও chatbot-এ নিজে থেকে আসবে।
+
+(ঘ) Box — src > lib > content.ts
+  focus    Home-এর ৩টা box
+  services Services-এর box
+  steps    Services-এর ধাপ
+  values   About-এর ১, ২, ৩ box
+  বাদ: { থেকে }, পর্যন্ত পুরোটা মুছো।
+  যোগ: একটা পুরো { ... }, copy করে নিচে paste করো, লেখা বদলাও।
+
+
+৬. ছবি বদলানো
+---------------
+public folder-এ পুরনো ছবির জায়গায় একই নামে নতুন ছবি রাখো:
+    rafi-portrait.webp   Home-এর বড় ছবি (চারকোনা, পিছন স্বচ্ছ হলে সুন্দর)
+    rafi-avatar.webp     header ও chatbot-এর গোল ছবি (চারকোনা ছবি দিলেই গোল দেখাবে)
+    favicon.png          browser tab (আগে থেকে গোল করা PNG)
+    icon-192.png, icon-512.png   phone-এ install করার icon
+ছবি webp বা png বানাতে squoosh.app ব্যবহার করতে পারো।
+.png ফাইলের নাম শুধু বদলে .webp বানিও না।
+বদলেও পুরনো ছবি দেখালে: public > sw.js-এ rafi-v4 কে rafi-v5 করো।
+
+
+৭. page-এর লেখা ও menu
+------------------------
+src > routes >
+    index.tsx     Home
+    about.tsx     About ("My story so far" এখানে)
+    services.tsx  Services
+    projects.tsx  Projects
+    contact.tsx   Contact
+<p> আর </p> এর মাঝের লেখা বদলানো যায়। { } এর ভিতরের অংশে হাত দিও না।
+অনুচ্ছেদ যোগ: <p>নতুন লেখা</p>
+অনুচ্ছেদ বাদ: <p> থেকে </p> পর্যন্ত মুছো।
+menu-র নাম: src > components > site-header.tsx > const links > label
+footer: src > components > site-footer.tsx
+
+
+৮. নতুন page যোগ বা page বাদ
+------------------------------
+যোগ (যেমন Gallery):
+  ১. src\routes-এ নতুন file gallery.tsx বানিয়ে এটা paste করো:
+
+import { createFileRoute } from "@tanstack/react-router";
+
+import { PageIntro } from "@/components/page-intro";
+
+export const Route = createFileRoute("/gallery")({ component: Gallery });
+
+function Gallery() {
+  return <PageIntro eyebrow="Gallery" title="My gallery." lead="Photos and work." />;
+}
+
+  ২. site-header.tsx-এর const links-এ:  { to: "/gallery", label: "Gallery", icon: FolderKanban },
+  ৩. src > lib > page-order.ts-এ "/gallery" যোগ করো।
+  ৪. vite.config.ts-এ pages: ["/", "/about", ...] তালিকায় "/gallery" যোগ করো।
+  ৫. bun run dev চালাও।
+
+বাদ: উপরের উল্টো। ওই .tsx file মুছো, আর ২, ৩, ৪ থেকে নামটা সরাও।
+অন্য কোনো লেখায় ওই page-এর link (to="/gallery") থাকলে সেটাও সরাও।
+
+
+৯. রং ও animation
+-------------------
+Home-এর বড় লেখা (typing effect): src > components > typing-headline.tsx
+  লেখা বদলাতে parts তালিকা, গতি বদলাতে TYPE_MS, ERASE_MS, FULL_PAUSE_MS।
+  নাম আসে profile.ts থেকে।
+Projects page-এর বোতামে cursor রাখলেই project দেখায়। নরম রং:
+  src > routes > projects.tsx-এ from-pink-200 via-purple-200 to-indigo-200
+src > styles.css
+    :root      দিনের রং
+    .dark      রাতের রং
+    .btn-fill  বড় বাটনের রং
+    .chip-fill skill ও social বোতামের রং
+    #db2777 গোলাপি, #9333ea বেগুনি, #4f46e5 নীল-বেগুনি
+    রঙের code পাবে Google-এ "color picker" লিখে।
+menu-র রং: site-header.tsx-এ from-pink-600 via-purple-600 to-indigo-600
+
+
+১০. Chatbot, Voice, Contact form
+----------------------------------
+Chatbot: API key ছাড়া চলে। শব্দ মিলিয়ে উত্তর দেয়, আসল AI নয়।
+  নতুন শব্দ: src > lib > local-assistant.ts
+  প্রশ্নের বোতাম: chat-assistant.tsx > const suggestions
+Voice: বাংলা/English বেছে mic চাপো। ১০ সেকেন্ড কিছু না বললে বন্ধ হবে।
+  সময় বদলাতে: chat-assistant.tsx > SILENCE_MS = 10_000
+  Chrome বা Edge ও internet লাগে।
+  Voice না চললে: লেখা তৈরি করে browser-এর voice server, website-এর code নয়।
+    ১. Google Chrome-এ http://localhost বা live ঠিকানাটা খোলো (Brave বা
+       অন্য app-এর ভিতরের browser নয়)।
+    ২. VPN, ad blocker বন্ধ করো; পারলে অন্য internet (mobile hotspot) দিয়ে দেখো।
+    ৩. address bar-এর পাশে mic-এর অনুমতি Allow করো।
+    ৪. Edge হলে: Windows Settings > Privacy & security > Speech >
+       Online speech recognition চালু করো।
+    ৫. google.com-এর mic-ও না চললে সমস্যা computer বা internet-এ।
+Contact form: email লিখলে "Send by email", ফোন নম্বর লিখলে "Send on WhatsApp"।
+  দর্শকের app-এ লেখা খোলে, সে Send চাপলে তুমি পাবে।
+
+
+১১. ভুল হলে
+-------------
+- সাথে সাথে Ctrl + Z, তারপর Ctrl + S।
+- terminal-এ লাল লেখায় file-এর নাম আর লাইন নম্বর থাকে। সেখানে গিয়ে কমা, " বা } দেখো।
+- "package.json not found": ভুল folder-এ আছো।
+- "bun is not recognized": ২ নম্বরের প্রথম লাইনটা চালাও।
+- সব ঠিক আছে কিনা দেখতে: bun run build
+- কিছুতেই না হলে backup copy থেকে file ফিরিয়ে আনো।
+- নিজের তথ্য বদলানোর পর bun run test fail করতে পারে, কারণ test-এ পুরনো তথ্য লেখা।
+  এতে website বা GitHub আটকায় না।
+
+বিঃদ্রঃ 00-START-HERE.html পুরনো গাইড। অমিল হলে এই file মানবে।

@@ -1,0 +1,95 @@
+GitHub-এ website live করার সম্পূর্ণ নিয়ম (একদম নতুনদের জন্য)
+==============================================================
+
+কিছু শব্দ
+  GitHub        internet-এ code রাখার জায়গা
+  Repository    GitHub-এ তোমার project-এর folder
+  Commit        বদলগুলো save করে রাখা (নিজের computer-এ)
+  Push          সেই save internet-এ পাঠানো
+  GitHub Pages  GitHub-এর বিনা খরচের hosting
+
+তোমার ঠিকানা হবে:  https://rafibhuiyan4046-art.github.io
+domain বা hosting কিনতে হবে না।
+
+
+ধাপ ১: account
+---------------
+github.com-এ rafibhuiyan4046-art account-এ login করো।
+rafibhuiyan4046-art.github.io নামে আগে থেকে repository থাকলে কিছু মুছবে না, আগে সাহায্য চাও।
+
+ধাপ ২: GitHub Desktop
+----------------------
+desktop.github.com থেকে download > install > Sign in to GitHub.com > browser-এ Authorize।
+
+ধাপ ৩: folder তৈরি রাখা
+------------------------
+zip-এ right click > Extract All। এমন জায়গায় রাখো যেটা পরে সরাবে না, যেমন Desktop।
+
+ধাপ ৪: folder যোগ করা
+----------------------
+GitHub Desktop > File > Add local repository > Choose >
+rafi-portfolio-3-source-code folder (যার ভিতরে package.json আছে)।
+"This directory does not appear to be a Git repository" দেখালে
+নীল "create a repository" লেখায় চাপো।
+  Name: rafibhuiyan4046-art.github.io
+  Git ignore: None
+  Create repository
+
+ধাপ ৫: GitHub-এ পাঠানো
+------------------------
+উপরে Publish repository।
+  Name: rafibhuiyan4046-art.github.io   (বানান হুবহু)
+  Keep this code private: টিক তুলে দাও
+  Publish repository
+
+ধাপ ৬: Pages চালু করা
+-----------------------
+github.com-এ ওই repository খোলো > উপরে Settings > বামে Pages >
+Build and deployment > Source: GitHub Actions
+
+ধাপ ৭: live করা
+----------------
+উপরে Actions > বামে "Deploy to GitHub Pages" > ডানে Run workflow > সবুজ Run workflow।
+২-৫ মিনিট অপেক্ষা করো।
+  হলুদ গোল = চলছে, সবুজ টিক = হয়ে গেছে, লাল ক্রস = সমস্যা।
+প্রথমবার Pages চালুর আগে একটা লাল ক্রস থাকতে পারে, সেটা স্বাভাবিক।
+সবুজ হলে ঠিকানাটা খোলো।
+
+
+পরে কিছু বদলালে
+------------------
+১. VS Code-এ file বদলে Ctrl + S (কী বদলাবে: instruction.txt)।
+২. GitHub Desktop খোলো। বামে বদলানো file গুলো দেখাবে।
+৩. নিচে বামে Summary-তে লেখো, যেমন: add new project
+৪. Commit to main
+৫. উপরে Push origin
+৬. কয়েক মিনিট পরে website খুলে Ctrl + F5।
+
+নতুন ছবি বা file যোগ: folder-এর ভিতরে রেখে দাও, তারপর ২-৫।
+file বাদ: folder থেকে মুছে দাও, তারপর ২-৫।
+
+নতুন zip পেলে: নতুন folder publish কোরো না।
+নতুন zip-এর ভিতরের সব file copy করে পুরনো folder-এ paste করো > Replace,
+তারপর ২-৫। .git নামের লুকানো folder মুছবে না।
+নিজে কিছু বদলে থাকলে আগে backup রাখো, নতুন file-এ সেটা হারিয়ে যেতে পারে।
+
+
+ভুল বদল ফেরানো
+-----------------
+GitHub Desktop > History > যে commit-এ ভুল, right click >
+Revert changes in commit > Push origin।
+
+
+সমস্যা হলে
+------------
+- লাল ক্রস: Actions > ওই লাল লেখায় চাপো > deploy > লাল ধাপ খোলো > লেখা copy করে সাহায্য চাও।
+  লাল হলে আগের website-টাই live থাকে।
+- 404 page: repository-র নাম ভুল, বা Pages Source "GitHub Actions" করা হয়নি।
+- ছবি আসে না: নামের বানান ও ছোট/বড় হাতের অক্ষর মেলাও।
+- পুরনো website দেখায়: Ctrl + F5, বা private window-এ খোলো।
+- Push origin নেই: আগে Commit to main করো।
+
+সাবধান
+--------
+repository public: code, ছবি, ফোন নম্বর, email সবাই দেখতে পাবে।
+password বা API key কখনো এই folder-এ রাখবে না।
