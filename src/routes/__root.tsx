@@ -1,4 +1,5 @@
-import { profile } from "@/lib/profile";
+import { profile, skillGroups } from "@/lib/profile";
+import { socialLinks } from "@/lib/social";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -98,6 +99,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
+      {
+        // Tells search engines whose portfolio this is.
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: `${profile.siteUrl}/`,
+          name: `${profile.name} — Portfolio`,
+          mainEntity: {
+            "@type": "Person",
+            name: profile.name,
+            alternateName: "রাফি ভূঁইয়া",
+            url: `${profile.siteUrl}/`,
+            image: `${profile.siteUrl}/rafi-portrait.webp`,
+            description: `${profile.field} student at ${profile.institute}.`,
+            affiliation: { "@type": "CollegeOrUniversity", name: profile.institute },
+            knowsAbout: skillGroups.flatMap((group) => group.items),
+            sameAs: socialLinks.filter((link) => link.label !== "WhatsApp").map((link) => link.href),
+          },
+        }),
+      },
       {
         // Applies the saved light/dark choice before the page paints.
         children:

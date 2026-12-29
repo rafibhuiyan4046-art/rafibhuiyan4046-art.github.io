@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://rafibhuiyan4046-art.github.io/sitemap.xml

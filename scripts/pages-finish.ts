@@ -11,3 +11,11 @@ const manifest = JSON.parse(readFileSync(file, "utf8"));
 manifest.name = `${profile.name} — Portfolio`;
 manifest.short_name = profile.firstName;
 writeFileSync(file, JSON.stringify(manifest));
+
+// Google-এর জন্য page-এর তালিকা। নতুন page যোগ করলে এখানেও নাম দাও।
+const pages = ["/", "/about/", "/services/", "/projects/", "/contact/"];
+const urls = pages.map((page) => `  <url><loc>${profile.siteUrl}${page}</loc></url>`).join("\n");
+writeFileSync(
+  `${out}/sitemap.xml`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+);

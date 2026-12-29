@@ -8,6 +8,8 @@ import { contactEmail, phone, socialLinks, whatsappHref } from "./social";
 export const profile = {
   name: "Rafi Bhuiyan",
   firstName: "Rafi",
+  /** website-এর ঠিকানা, শেষে / ছাড়া। Google-এর sitemap ও তথ্যে লাগে। */
+  siteUrl: "https://rafibhuiyan4046-art.github.io",
   firstNameBn: "রাফি",
   field: "Computer Science & Technology",
   institute: "Alhaj Ayesha Khatun Polytechnic Institute",

@@ -196,3 +196,13 @@ Contact form: email লিখলে "Send by email", ফোন নম্বর �
   এতে website বা GitHub আটকায় না।
 
 বিঃদ্রঃ 00-START-HERE.html পুরনো গাইড। অমিল হলে এই file মানবে।
+
+
+১২. Google-এ খুঁজে পাওয়া
+---------------------------
+- ঠিকানা: src > lib > profile.ts > siteUrl (robots.txt-এর Sitemap লাইনেও আছে)
+- Sitemap নিজে থেকে তৈরি হয়: scripts > pages-finish.ts > pages
+- Google-কে তোমার তথ্য দেয়: src > routes > __root.tsx > application/ld+json
+- Google-এর যাচাই file (googleXXXX.html) Search Console থেকে download হয়,
+  project-এ আগে থেকে থাকে না। সেটা public folder-এ রেখে Commit ও Push করো।
+  যাচাই হওয়ার পরও file-টা মুছবে না।
