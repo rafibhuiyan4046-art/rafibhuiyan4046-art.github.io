@@ -4,6 +4,7 @@ export type Project = { category: Category; title: string; description: string; 
 // তোমার আসল project এখানে যোগ করো। যে category-তে আসল project থাকবে, সেখানকার sample লুকিয়ে যাবে।
 export const myProjects: Project[] = [
   // { category: "python", title: "Calculator", description: "A small calculator.", link: "https://github.com/..." },
+  { category: "python", title: "Expense Tracker", description: "A command-line app to record daily spending, see a category-wise report and save the data in a CSV file.", link: "https://github.com/rafibhuiyan4046-art/expense-tracker" },
 ];
 
 export const categories: { id: Category; name: string; samples: [string, string][] }[] = [
