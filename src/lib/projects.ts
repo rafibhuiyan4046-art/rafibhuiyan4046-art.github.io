@@ -5,6 +5,7 @@ export type Project = { category: Category; title: string; description: string; 
 export const myProjects: Project[] = [
   // { category: "python", title: "Calculator", description: "A small calculator.", link: "https://github.com/..." },
   { category: "python", title: "Expense Tracker", description: "A command-line app to record daily spending, see a category-wise report and save the data in a CSV file.", link: "https://github.com/rafibhuiyan4046-art/expense-tracker" },
+  { category: "java", title: "Mess Manager", description: "A console app that splits meal costs among people who share meals.", link: "https://github.com/rafibhuiyan4046-art/mess-manager" },
 ];
 
 export const categories: { id: Category; name: string; samples: [string, string][] }[] = [
